@@ -23,12 +23,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
         with:
           tools: just@1.59.0
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.5'
+          version: '0.13.10'
           enable-cache: 'true'
           cache-dependency-glob: 'uv.lock'
           # Only trusted main runs write the cache; pruning keeps source-built wheels only.
@@ -50,14 +50,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
         with:
           tools: just@1.59.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.21.0'
           package-manager-cache: false
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
       - name: Typecheck and build
         run: |
           just setup-frontend
@@ -71,12 +71,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
         with:
           tools: just@1.59.0
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.5'
+          version: '0.13.10'
           enable-cache: 'true'
           cache-dependency-glob: 'uv.lock'
           # Only trusted main runs write the cache; pruning keeps source-built wheels only.
@@ -100,9 +100,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
         with:
-          tools: zizmor@1.32.0,just@1.59.0
+          tools: zizmor@1.33.1,just@1.59.0
       - name: Install actionlint 1.7.12 and gitleaks 8.30.1, checked against their digests
         run: |
           set -euo pipefail
@@ -119,7 +119,7 @@ jobs:
 
   merge-stops:
     if: github.event_name == 'pull_request'
-    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/merge-stops.yml@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/merge-stops.yml@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
     permissions:
       contents: read
 
